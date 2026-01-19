@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KopiKita - E-CRM Coffee Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6B4423 0%, #3E2723 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8D6E63, #6B4423);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .profile-icon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .profile-icon:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .profile-icon.active {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8D6E63, #6B4423);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(107, 68, 35, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #6B4423;
+            border: 2px solid #6B4423;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50, #388E3C);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #424242;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #6B4423;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .menu-item {
+            background: #f5f5f5;
+            padding: 0;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            overflow: hidden;
+        }
+
+        .menu-item:hover {
+            border-color: #6B4423;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .menu-item-content {
+            padding: 15px;
+        }
+
+        .menu-item .name {
+            font-weight: 700;
+            color: #424242;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .menu-item .price {
+            color: #6B4423;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .menu-item .points {
+            color: #FF9800;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .menu-item .stock {
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .menu-item .stock.available {
+            background: #C8E6C9;
+            color: #2E7D32;
+        }
+
+        .menu-item .stock.low {
+            background: #FFE0B2;
+            color: #E65100;
+        }
+
+        .menu-item .stock.out {
+            background: #FFCDD2;
+            color: #C62828;
+        }
+
+        .menu-item.out-of-stock {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .menu-item.out-of-stock:hover {
+            transform: none;
+            border-color: transparent;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .info-box p {
+            color: #1565C0;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #8D6E63, #6B4423);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: #6B4423;
+            margin-right: 10px;
+        }
+
+        .remove-item {
+            background: #f44336;
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            line-height: 1;
+        }
+
+        .remove-item:hover {
+            background: #d32f2f;
+            transform: scale(1.1);
+        }
+
+        .cart-total {
+            background: linear-gradient(135deg, #8D6E63, #6B4423);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .star-rating {
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .star-rating:hover {
+            transform: scale(1.2);
+        }
+
+        .reward-item {
+            background: #f5f5f5;
+            padding: 0;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            overflow: hidden;
+        }
+
+        .reward-item:hover {
+            border-color: #4CAF50;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .reward-item.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .reward-item.disabled:hover {
+            transform: none;
+            border-color: transparent;
+            box-shadow: none;
+        }
+
+        .reward-item-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .reward-item-content {
+            padding: 15px;
+        }
+
+        .reward-item .name {
+            font-weight: 700;
+            color: #424242;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .reward-item .points-required {
+            color: #4CAF50;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .reward-item .status {
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .reward-item .status.available {
+            background: #C8E6C9;
+            color: #2E7D32;
+        }
+
+        .reward-item .status.insufficient {
+            background: #FFCDD2;
+            color: #C62828;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 15px;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .content {
+                padding: 25px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LANDING PAGE -->
+        <div id="landing" class="page active">
+            <div class="header">
+                <h1>☕ KopiKita</h1>
+                <p>Coffee Shop dengan Sistem E-CRM</p>
+                <div class="profile-icon" id="profileIconLanding" onclick="checkProfile()" title="Profile Saya">
+                    👤
+                </div>
+            </div>
+            <div class="content">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Coffee Shop" style="width: 100%; border-radius: 15px; margin-bottom: 25px;">
+                
+                <div class="info-box">
+                    <p>☕ <strong>Selamat Datang!</strong> Nikmati kopi berkualitas dan dapatkan poin loyalitas di setiap pembelian</p>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToPage('register-customer')">
+                    🎫 Saya Pelanggan - Order Sekarang
+                </button>
+
+                <button class="btn btn-success" onclick="checkRedeemAccess()">
+                    🎁 Tukar Poin - Dapatkan Gratis!
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('admin-login')">
+                    🔐 Login Admin
+                </button>
+            </div>
+        </div>
+
+        <!-- REGISTER CUSTOMER -->
+        <div id="register-customer" class="page">
+            <div class="header">
+                <h1>☕ KopiKita</h1>
+                <p>Registrasi Pelanggan</p>
+            </div>
+            <div class="content">
+                <div class="info-box">
+                    <p>📝 Daftar sekali, nikmati benefit selamanya!</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="customerName" placeholder="Contoh: Budi Santoso">
+                </div>
+
+                <div class="form-group">
+                    <label>Nomor HP / WhatsApp *</label>
+                    <input type="tel" id="customerPhone" placeholder="08xxxxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label>Email (Opsional)</label>
+                    <input type="email" id="customerEmail" placeholder="email@example.com">
+                </div>
+
+                <button class="btn btn-primary" onclick="registerCustomer()">
+                    ✅ Daftar & Mulai Order
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('landing')">
+                    ← Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- MENU ORDER -->
+        <div id="menu-order" class="page">
+            <div class="header">
+                <h1>☕ Menu Kami</h1>
+                <p id="welcomeCustomer">Selamat datang!</p>
+                <div class="profile-icon active" onclick="goToCustomerProfile()" title="Profile Saya">
+                    👤
+                </div>
+            </div>
+            <div class="content">
+                <div class="info-box">
+                    <p>☕ Pilih menu favorit Anda. Setiap pembelian dapat poin!</p>
+                </div>
+
+                <h3 style="margin-bottom: 20px; color: #424242;">🔥 Menu Populer</h3>
+                <div class="menu-grid" id="menuGrid"></div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242;">🛒 Keranjang</h3>
+                <div id="cartItems"></div>
+                <div class="cart-total" id="cartTotal">Total: Rp 0</div>
+
+                <button class="btn btn-primary" onclick="showPaymentOptions()">
+                    💳 Checkout
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('landing')">
+                    ← Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- PAYMENT OPTIONS -->
+        <div id="payment-options" class="page">
+            <div class="header">
+                <h1>💳 Pilih Pembayaran</h1>
+                <p>Cara bayar yang Anda inginkan</p>
+            </div>
+            <div class="content">
+                <div class="info-box">
+                    <p>💡 Pilih metode pembayaran yang paling nyaman untuk Anda</p>
+                </div>
+
+                <div id="paymentSummary" style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                    <h3 style="color: #424242; margin-bottom: 15px;">📋 Ringkasan Pesanan</h3>
+                    <div id="paymentOrderDetail"></div>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242; text-align: center;">Pilih Metode Pembayaran</h3>
+
+                <button class="btn btn-primary" onclick="selectPayment('table')" style="background: linear-gradient(135deg, #FF9800, #F57C00); margin-bottom: 20px;">
+                    🪑 Bayar di Meja<br>
+                    <span style="font-size: 0.85rem; font-weight: 400; opacity: 0.9;">Bayar setelah pesanan diantar ke kursi Anda</span>
+                </button>
+
+                <button class="btn btn-primary" onclick="selectPayment('cashier')" style="background: linear-gradient(135deg, #4CAF50, #388E3C);">
+                    💰 Bayar di Kasir<br>
+                    <span style="font-size: 0.85rem; font-weight: 400; opacity: 0.9;">Bayar langsung sekarang (QRIS / Transfer Bank)</span>
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('menu-order')">
+                    ← Kembali ke Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- CASHIER PAYMENT -->
+        <div id="cashier-payment" class="page">
+            <div class="header">
+                <h1>💰 Bayar di Kasir</h1>
+                <p>Pilih metode pembayaran</p>
+            </div>
+            <div class="content">
+                <div class="cart-total" id="cashierTotal" style="margin-bottom: 30px;">Total: Rp 0</div>
+
+                <h3 style="margin: 20px 0; color: #424242; text-align: center;">Pilih Metode</h3>
+
+                <button class="btn btn-primary" onclick="selectCashierMethod('qris')" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <span style="font-size: 1.5rem;">📱</span>
+                    <span>QRIS (Semua E-Wallet & Bank)</span>
+                </button>
+
+                <button class="btn btn-primary" onclick="selectCashierMethod('bank')" style="background: linear-gradient(135deg, #2196F3, #1976D2); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <span style="font-size: 1.5rem;">🏦</span>
+                    <span>Transfer Bank</span>
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('payment-options')">
+                    ← Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- QRIS PAYMENT -->
+        <div id="qris-payment" class="page">
+            <div class="header">
+                <h1>📱 Pembayaran QRIS</h1>
+                <p>Scan untuk membayar</p>
+            </div>
+            <div class="content" style="text-align: center;">
+                <div class="cart-total" id="qrisTotal" style="margin-bottom: 20px;">Total: Rp 0</div>
+
+                <div style="background: white; padding: 30px; border-radius: 15px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #424242; margin-bottom: 20px;">Scan QR Code</h3>
+                    <div style="width: 250px; height: 250px; margin: 0 auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        📱
+                    </div>
+                    <p style="margin-top: 20px; color: #757575;">Scan menggunakan aplikasi e-wallet atau mobile banking Anda</p>
+                    <div style="margin-top: 20px; padding: 15px; background: #E3F2FD; border-radius: 10px;">
+                        <p style="color: #1565C0; font-weight: 600; margin: 5px 0;">✅ GoPay, OVO, Dana, ShopeePay</p>
+                        <p style="color: #1565C0; font-weight: 600; margin: 5px 0;">✅ Semua Bank (BCA, Mandiri, BRI, BNI, dll)</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="confirmPayment('QRIS')">
+                    ✅ Saya Sudah Bayar
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('cashier-payment')">
+                    ← Pilih Metode Lain
+                </button>
+            </div>
+        </div>
+
+        <!-- BANK TRANSFER -->
+        <div id="bank-transfer" class="page">
+            <div class="header">
+                <h1>🏦 Transfer Bank</h1>
+                <p>Pilih bank tujuan</p>
+            </div>
+            <div class="content">
+                <div class="cart-total" id="bankTotal" style="margin-bottom: 20px;">Total: Rp 0</div>
+
+                <h3 style="margin: 20px 0; color: #424242;">Pilih Bank Tujuan</h3>
+
+                <div onclick="showBankDetail('BCA', '1234567890', 'KopiKita Coffee Shop')" style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#e8f5e9'" onmouseout="this.style.background='#f5f5f5'">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 60px; height: 60px; background: #003D79; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1.2rem;">BCA</div>
+                        <div>
+                            <h3 style="color: #424242; margin: 0;">Bank BCA</h3>
+                            <p style="color: #757575; margin: 5px 0; font-size: 0.9rem;">1234567890 - KopiKita</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick="showBankDetail('Mandiri', '9876543210', 'KopiKita Coffee Shop')" style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#e8f5e9'" onmouseout="this.style.background='#f5f5f5'">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 60px; height: 60px; background: #003D79; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1rem;">Mandiri</div>
+                        <div>
+                            <h3 style="color: #424242; margin: 0;">Bank Mandiri</h3>
+                            <p style="color: #757575; margin: 5px 0; font-size: 0.9rem;">9876543210 - KopiKita</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick="showBankDetail('BNI', '5555666677', 'KopiKita Coffee Shop')" style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#e8f5e9'" onmouseout="this.style.background='#f5f5f5'">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 60px; height: 60px; background: #F47920; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1.2rem;">BNI</div>
+                        <div>
+                            <h3 style="color: #424242; margin: 0;">Bank BNI</h3>
+                            <p style="color: #757575; margin: 5px 0; font-size: 0.9rem;">5555666677 - KopiKita</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="goToPage('cashier-payment')">
+                    ← Pilih Metode Lain
+                </button>
+            </div>
+        </div>
+
+        <!-- BANK DETAIL -->
+        <div id="bank-detail" class="page">
+            <div class="header">
+                <h1 id="bankDetailName">🏦 Transfer Bank</h1>
+                <p>Detail rekening tujuan</p>
+            </div>
+            <div class="content" style="text-align: center;">
+                <div class="cart-total" id="bankDetailTotal" style="margin-bottom: 20px;">Total: Rp 0</div>
+
+                <div style="background: white; padding: 30px; border-radius: 15px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #424242; margin-bottom: 20px;">Transfer ke Rekening:</h3>
+                    
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                        <p style="color: #757575; font-size: 0.9rem; margin-bottom: 5px;">Nama Bank</p>
+                        <h2 id="bankName" style="color: #424242; margin: 0;">-</h2>
+                    </div>
+
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                        <p style="color: #757575; font-size: 0.9rem; margin-bottom: 5px;">Nomor Rekening</p>
+                        <h2 id="bankAccount" style="color: #2196F3; margin: 0; font-size: 1.8rem; letter-spacing: 2px;">-</h2>
+                        <button onclick="copyBankAccount()" style="margin-top: 10px; padding: 8px 20px; background: #2196F3; color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: 600;">
+                            📋 Salin Nomor
+                        </button>
+                    </div>
+
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                        <p style="color: #757575; font-size: 0.9rem; margin-bottom: 5px;">Atas Nama</p>
+                        <h3 id="bankAccountName" style="color: #424242; margin: 0;">-</h3>
+                    </div>
+
+                    <div style="background: #fff3e0; padding: 15px; border-radius: 10px; border-left: 4px solid #FF9800;">
+                        <p style="color: #E65100; margin: 0; text-align: left;">
+                            ⚠️ <strong>Penting:</strong><br>
+                            • Transfer tepat sesuai nominal total<br>
+                            • Simpan bukti transfer<br>
+                            • Tunjukkan ke kasir setelah transfer
+                        </p>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="confirmPayment('Bank Transfer')">
+                    ✅ Saya Sudah Transfer
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('bank-transfer')">
+                    ← Pilih Bank Lain
+                </button>
+            </div>
+        </div>
+
+        <!-- TRANSACTION SUCCESS -->
+        <div id="transaction-success" class="page">
+            <div class="header">
+                <h1>✅ Transaksi Berhasil!</h1>
+                <p>Terima kasih telah memesan</p>
+            </div>
+            <div class="content" style="text-align: center;">
+                <div style="font-size: 5rem; margin: 30px 0;">🎉</div>
+                
+                <div class="info-box">
+                    <p><strong>Pesanan Anda sedang diproses</strong></p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number" id="earnedPoints">+0</div>
+                        <div class="label">Poin Didapat</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="totalPoints">0</div>
+                        <div class="label">Total Poin</div>
+                    </div>
+                </div>
+
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                    <h3 style="color: #424242; margin-bottom: 15px;">📋 Detail Pesanan</h3>
+                    <div id="orderDetail"></div>
+                </div>
+
+                <div id="tableNumberSection" style="background: linear-gradient(135deg, #2196F3, #1976D2); color: white; padding: 25px; border-radius: 15px; margin: 20px 0; text-align: center;">
+                    <h3 style="margin-bottom: 10px; font-size: 1.3rem;">🪑 Nomor Kursi Anda</h3>
+                    <div id="tableNumber" style="font-size: 4rem; font-weight: 900; margin: 20px 0;">-</div>
+                    <p style="font-size: 0.95rem; opacity: 0.9;">Silakan menuju ke kursi nomor ini</p>
+                </div>
+
+                <div id="paymentMethodSection" style="background: linear-gradient(135deg, #4CAF50, #388E3C); color: white; padding: 20px; border-radius: 15px; margin: 20px 0; text-align: center;">
+                    <h3 style="margin-bottom: 10px; font-size: 1.2rem;">💳 Metode Pembayaran</h3>
+                    <div id="paymentMethodText" style="font-size: 1.5rem; font-weight: 700;">-</div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToPage('customer-feedback')">
+                    ⭐ Berikan Rating & Feedback
+                </button>
+
+                <button class="btn btn-secondary" onclick="skipFeedback()">
+                    Lewati & Lihat Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- CUSTOMER FEEDBACK -->
+        <div id="customer-feedback" class="page">
+            <div class="header">
+                <h1>⭐ Feedback Anda</h1>
+                <p>Bantu kami meningkatkan layanan</p>
+            </div>
+            <div class="content">
+                <div class="info-box">
+                    <p>💬 Pendapat Anda sangat berarti bagi kami!</p>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242; text-align: center;">Beri Rating</h3>
+                <div style="text-align: center; font-size: 3rem; margin: 20px 0;">
+                    <span class="star-rating" data-rating="1" onclick="setRating(1)">⭐</span>
+                    <span class="star-rating" data-rating="2" onclick="setRating(2)">⭐</span>
+                    <span class="star-rating" data-rating="3" onclick="setRating(3)">⭐</span>
+                    <span class="star-rating" data-rating="4" onclick="setRating(4)">⭐</span>
+                    <span class="star-rating" data-rating="5" onclick="setRating(5)">⭐</span>
+                </div>
+                <p id="ratingText" style="text-align: center; color: #FF9800; font-weight: 700; margin-bottom: 20px;">Pilih rating Anda</p>
+
+                <div class="form-group">
+                    <label>Komentar / Saran (Opsional)</label>
+                    <textarea id="feedbackComment" rows="4" placeholder="Ceritakan pengalaman Anda..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="submitFeedback()">
+                    ✅ Kirim Feedback
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('customer-profile')">
+                    Lewati
+                </button>
+            </div>
+        </div>
+
+        <!-- CUSTOMER PROFILE -->
+        <div id="customer-profile" class="page">
+            <div class="header">
+                <h1>👤 Profile Saya</h1>
+                <p id="profileName">-</p>
+            </div>
+            <div class="content">
+                <div class="info-box" id="profileInfoBox">
+                    <p>📱 <strong>Informasi Akun</strong></p>
+                    <p id="profilePhone" style="margin-top: 10px; color: #6B4423;">📱 Nomor HP: -</p>
+                    <p id="profileEmail" style="color: #6B4423;">📧 Email: -</p>
+                </div>
+
+                <div class="stats-grid" id="profileStatsGrid">
+                    <div class="stat-card">
+                        <div class="number" id="profilePoints">0</div>
+                        <div class="label">Total Poin</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="profileOrders">0</div>
+                        <div class="label">Total Order</div>
+                    </div>
+                </div>
+
+                <div id="historySection"></div>
+
+                <div id="promoSection">
+                    <h3 style="margin: 30px 0 20px; color: #424242;">🎁 Promo untuk Anda</h3>
+                    <div style="background: linear-gradient(135deg, #FF9800, #F57C00); color: white; padding: 20px; border-radius: 15px;">
+                        <h3>Diskon 20%</h3>
+                        <p>Khusus pelanggan setia! Gunakan kode: LOYAL20</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToPage('menu-order')">
+                    ☕ Order Lagi
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('landing')">
+                    🏠 Kembali ke Beranda
+                </button>
+            </div>
+        </div>
+
+        <!-- REDEEM REWARDS -->
+        <div id="redeem-rewards" class="page">
+            <div class="header">
+                <h1>🎁 Tukar Poin</h1>
+                <p id="redeemCustomerName">Member</p>
+            </div>
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number" id="redeemPoints">0</div>
+                        <div class="label">Poin Anda</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="redeemRedeemed">0</div>
+                        <div class="label">Sudah Ditukar</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p>🎁 <strong>Tukar poin Anda dengan produk gratis!</strong><br>Minimal 500 poin untuk mulai menukar reward</p>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242;">🏆 Reward Tersedia</h3>
+
+                <div id="rewardsList" class="menu-grid"></div>
+
+                <button class="btn btn-secondary" onclick="goToPage('landing')">
+                    ← Kembali
+                </button>
+            </div>
+        </div>
+
+        <!-- ADMIN LOGIN -->
+        <div id="admin-login" class="page">
+            <div class="header">
+                <h1>🔐 Login Admin</h1>
+                <p>Sistem E-CRM Coffee Shop</p>
+            </div>
+            <div class="content">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="adminUsername" placeholder="admin">
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" placeholder="password">
+                </div>
+
+                <button class="btn btn-primary" onclick="adminLogin()">
+                    🔐 Login
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('landing')">
+                    ← Kembali
+                </button>
+
+                <div class="info-box" style="margin-top: 20px;">
+                    <p><strong>Demo Login:</strong><br>Username: admin<br>Password: admin123</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="admin-dashboard" class="page">
+            <div class="header">
+                <h1>📊 Dashboard E-CRM</h1>
+                <p>Kelola Hubungan Pelanggan</p>
+            </div>
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number" id="dashTotalCustomers">0</div>
+                        <div class="label">Total Pelanggan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="dashLoyalCustomers">0</div>
+                        <div class="label">Pelanggan Loyal</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="dashTotalTransactions">0</div>
+                        <div class="label">Total Transaksi</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #4CAF50, #388E3C);">
+                        <div class="number" id="dashTotalRedeems">0</div>
+                        <div class="label">Total Penukaran</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="goToPage('customer-management')">
+                    👥 Manajemen Pelanggan
+                </button>
+
+                <button class="btn btn-primary" onclick="goToPage('campaign-promo')">
+                    📢 Campaign & Promo
+                </button>
+
+                <button class="btn btn-primary" onclick="goToPage('feedback-management')">
+                    ⭐ Feedback Pelanggan
+                </button>
+
+                <button class="btn btn-primary" onclick="goToPage('stock-management')">
+                    📦 Kelola Stok Menu
+                </button>
+
+                <button class="btn btn-danger" onclick="resetAllData()">
+                    🔄 Reset Semua Data
+                </button>
+
+                <button class="btn btn-secondary" onclick="adminLogout()">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- CUSTOMER MANAGEMENT -->
+        <div id="customer-management" class="page">
+            <div class="header">
+                <h1>👥 Manajemen Pelanggan</h1>
+                <p>Data & Segmentasi Pelanggan</p>
+            </div>
+            <div class="content">
+                <div class="info-box">
+                    <p>📊 Total Pelanggan Terdaftar: <strong id="totalCustomersCount">0</strong></p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number" id="totalCustomersManage">0</div>
+                        <div class="label">Total Pelanggan</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="loyalCustomersManage">0</div>
+                        <div class="label">Pelanggan Loyal</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="newCustomersManage">0</div>
+                        <div class="label">Pelanggan Baru</div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242;">📋 Daftar Pelanggan</h3>
+                <div id="customerListAdmin" style="max-height: 400px; overflow-y: auto;"></div>
+
+                <button class="btn btn-primary" onclick="debugCustomerData()" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
+                    🐛 Debug - Lihat Data Customer
+                </button>
+
+                <button class="btn btn-primary" onclick="resetTableNumbers()" style="background: linear-gradient(135deg, #FF5722, #E64A19);">
+                    🪑 Reset Nomor Kursi
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('admin-dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- CAMPAIGN & PROMO -->
+        <div id="campaign-promo" class="page">
+            <div class="header">
+                <h1>📢 Campaign & Promo</h1>
+                <p>Kelola Promosi Pelanggan</p>
+            </div>
+            <div class="content">
+                <div class="info-box">
+                    <p>💡 Buat campaign personal untuk meningkatkan engagement</p>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242;">➕ Buat Promo Baru</h3>
+                
+                <div class="form-group">
+                    <label>Judul Promo</label>
+                    <input type="text" id="promoTitle" placeholder="Contoh: Diskon Weekend">
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="promoDesc" rows="3" placeholder="Jelaskan promo Anda..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Pelanggan</label>
+                    <select id="promoTarget">
+                        <option value="all">Semua Pelanggan</option>
+                        <option value="loyal">Pelanggan Loyal (3+ transaksi)</option>
+                        <option value="new">Pelanggan Baru</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="createPromo()">
+                    📤 Kirim Promo
+                </button>
+
+                <h3 style="margin: 30px 0 20px; color: #424242;">📋 Promo Aktif</h3>
+                <div id="promoList"></div>
+
+                <button class="btn btn-danger" onclick="resetPromoOnly()">
+                    🗑️ Hapus Semua Promo
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('admin-dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- FEEDBACK MANAGEMENT -->
+        <div id="feedback-management" class="page">
+            <div class="header">
+                <h1>⭐ Feedback Pelanggan</h1>
+                <p>Ulasan & Rating</p>
+            </div>
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number" id="avgRating">0.0</div>
+                        <div class="label">Rating Rata-rata</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="totalFeedback">0</div>
+                        <div class="label">Total Feedback</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number" id="fiveStarCount">0</div>
+                        <div class="label">Rating 5 Bintang</div>
+                    </div>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242;">💬 Feedback Terbaru</h3>
+                <div id="feedbackList"></div>
+
+                <button class="btn btn-danger" onclick="resetFeedbackOnly()">
+                    🗑️ Hapus Semua Feedback
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('admin-dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- STOCK MANAGEMENT -->
+        <div id="stock-management" class="page">
+            <div class="header">
+                <h1>📦 Kelola Stok Menu</h1>
+                <p>Manajemen Persediaan</p>
+            </div>
+            <div class="content">
+                <div class="info-box">
+                    <p>📊 Kelola stok menu agar selalu tersedia untuk pelanggan</p>
+                </div>
+
+                <h3 style="margin: 30px 0 20px; color: #424242;">📋 Daftar Menu & Stok</h3>
+                <div id="stockList"></div>
+
+                <button class="btn btn-success" onclick="restockAll()">
+                    ♻️ Isi Ulang Semua Stok
+                </button>
+
+                <button class="btn btn-secondary" onclick="goToPage('admin-dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let crmData = {
+            currentCustomer: null,
+            customers: [],
+            transactions: [],
+            feedbacks: [],
+            cart: [],
+            currentRating: 0,
+            currentTableNumber: null,
+            currentPaymentMethod: null,
+            currentBankDetail: null,
+            usedTableNumbers: [],
+            rewards: [
+                { id: 1, name: 'Espresso Gratis', points: 500, icon: '☕', image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&q=80' },
+                { id: 2, name: 'Cappuccino Gratis', points: 750, icon: '☕', image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80' },
+                { id: 3, name: 'Latte Gratis', points: 800, icon: '🥛', image: 'https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400&q=80' },
+                { id: 4, name: 'Mocha Gratis', points: 1000, icon: '🍫', image: 'https://images.unsplash.com/photo-1607260550778-aa9d29444ce1?w=400&q=80' },
+                { id: 5, name: 'Paket Combo', points: 1500, icon: '🎁', image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80' }
+            ],
+            menu: [
+                { id: 1, name: 'Espresso', price: 15000, icon: '☕', points: 15, image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&q=80', stock: 50 },
+                { id: 2, name: 'Cappuccino', price: 25000, icon: '☕', points: 25, image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80', stock: 40 },
+                { id: 3, name: 'Latte', price: 28000, icon: '🥛', points: 28, image: 'https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400&q=80', stock: 50 },
+                { id: 4, name: 'Americano', price: 20000, icon: '☕', points: 20, image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&q=80', stock: 40 },
+                { id: 5, name: 'Mocha', price: 30000, icon: '🍫', points: 30, image: 'https://images.unsplash.com/photo-1607260550778-aa9d29444ce1?w=400&q=80', stock: 50 },
+                { id: 6, name: 'Croissant', price: 18000, icon: '🥐', points: 18, image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80', stock: 40 }
+            ],
+            redeemHistory: [],
+            promos: []
+        };
+
+        if (!sessionStorage.getItem('crmInitialized')) {
+            localStorage.removeItem('crmCoffeeData');
+            sessionStorage.setItem('crmInitialized', 'true');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            renderMenu();
+            updateProfileIcon();
+        });
+
+        function loadData() {
+            const saved = localStorage.getItem('crmCoffeeData');
+            if (saved) {
+                try {
+                    const parsedData = JSON.parse(saved);
+                    crmData = {
+                        ...crmData,
+                        ...parsedData,
+                        customers: parsedData.customers || [],
+                        transactions: parsedData.transactions || [],
+                        feedbacks: parsedData.feedbacks || [],
+                        redeemHistory: parsedData.redeemHistory || []
+                    };
+                } catch (e) {
+                    console.error('Error loading data:', e);
+                }
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('crmCoffeeData', JSON.stringify(crmData));
+        }
+
+        function goToPage(pageId) {
+            // Jika pindah dari menu-order ke landing, kembalikan stok yang di cart
+            const currentPage = document.querySelector('.page.active');
+            if (currentPage && currentPage.id === 'menu-order' && pageId === 'landing') {
+                if (crmData.cart.length > 0) {
+                    if (confirm('🛒 Anda memiliki item di keranjang.\n\nKembali ke beranda akan mengosongkan keranjang dan mengembalikan stok.\n\nLanjutkan?')) {
+                        // Kembalikan semua stok
+                        crmData.cart.forEach(cartItem => {
+                            const menuIndex = crmData.menu.findIndex(m => m.id === cartItem.id);
+                            if (menuIndex !== -1) {
+                                crmData.menu[menuIndex].stock += cartItem.qty;
+                            }
+                        });
+                        crmData.cart = [];
+                        saveData();
+                        renderMenu();
+                    } else {
+                        return; // Batalkan pindah halaman
+                    }
+                }
+            }
+            
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function checkProfile() {
+            if (crmData.currentCustomer) {
+                showCustomerProfile();
+                goToPage('customer-profile');
+            } else {
+                if (confirm('👤 Profile\n\nAnda belum login sebagai pelanggan.\n\nMau daftar/login sekarang?')) {
+                    goToPage('register-customer');
+                }
+            }
+        }
+
+        function goToCustomerProfile() {
+            if (crmData.currentCustomer) {
+                showCustomerProfile();
+                goToPage('customer-profile');
+            } else {
+                alert('❌ Session expired!\n\nSilakan daftar/login kembali.');
+                goToPage('landing');
+            }
+        }
+
+        function updateProfileIcon() {
+            const icon = document.getElementById('profileIconLanding');
+            if (icon) {
+                if (crmData.currentCustomer) {
+                    icon.classList.add('active');
+                    icon.title = `Profile: ${crmData.currentCustomer.name}`;
+                } else {
+                    icon.classList.remove('active');
+                    icon.title = 'Profile Saya';
+                }
+            }
+        }
+
+        function registerCustomer() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
+
+            if (!name || !phone) {
+                alert('❌ Mohon isi nama dan nomor HP!');
+                return;
+            }
+
+            const customer = {
+                id: Date.now(),
+                name,
+                phone,
+                email,
+                points: 0,
+                transactions: [],
+                redeemHistory: [],
+                registeredAt: new Date().toISOString()
+            };
+
+            crmData.customers.push(customer);
+            crmData.currentCustomer = customer;
+            saveData();
+            updateProfileIcon();
+
+            document.getElementById('welcomeCustomer').textContent = `Halo, ${name}! 👋`;
+            
+            alert(`✅ Selamat Datang, ${name}!\n\nAnda sudah terdaftar sebagai member KopiKita.\nMulai order dan kumpulkan poin!`);
+
+            goToPage('menu-order');
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menuGrid');
+            container.innerHTML = '';
+
+            crmData.menu.forEach(item => {
+                const currentStock = item.stock || 0;
+                const isOutOfStock = currentStock === 0;
+                const isLowStock = currentStock > 0 && currentStock <= 10;
+                
+                const div = document.createElement('div');
+                div.className = `menu-item ${isOutOfStock ? 'out-of-stock' : ''}`;
+                
+                if (!isOutOfStock) {
+                    div.onclick = () => addToCart(item);
+                }
+                
+                let stockClass = 'available';
+                let stockText = `✅ Tersedia ${currentStock}`;
+                
+                if (isOutOfStock) {
+                    stockClass = 'out';
+                    stockText = '❌ Habis';
+                } else if (isLowStock) {
+                    stockClass = 'low';
+                    stockText = `⚠️ Sisa ${currentStock}`;
+                }
+                
+                div.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="name">${item.icon} ${item.name}</div>
+                        <div class="price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                        <div class="points">+${item.points} poin</div>
+                        <div class="stock ${stockClass}">${stockText}</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addToCart(item) {
+            // Cek stok
+            const menuItem = crmData.menu.find(m => m.id === item.id);
+            if (!menuItem || menuItem.stock === 0) {
+                alert(`❌ Stok Habis!\n\n${item.name} sudah tidak tersedia.\nSilakan pilih menu lain.`);
+                return;
+            }
+
+            const existing = crmData.cart.find(c => c.id === item.id);
+            
+            if (existing) {
+                // Cek apakah masih ada stok untuk menambah
+                const totalInCart = existing.qty;
+                if (totalInCart >= menuItem.stock) {
+                    alert(`❌ Stok Tidak Cukup!\n\n${item.name} hanya tersisa ${menuItem.stock}.\nAnda sudah menambahkan ${totalInCart} ke keranjang.`);
+                    return;
+                }
+                existing.qty++;
+            } else {
+                crmData.cart.push({ ...item, qty: 1 });
+            }
+            
+            // KURANGI STOK LANGSUNG saat add to cart
+            const menuIndex = crmData.menu.findIndex(m => m.id === item.id);
+            if (menuIndex !== -1) {
+                crmData.menu[menuIndex].stock--;
+                if (crmData.menu[menuIndex].stock < 0) {
+                    crmData.menu[menuIndex].stock = 0;
+                }
+                saveData(); // Simpan perubahan stok
+                renderMenu(); // Update tampilan menu
+            }
+            
+            updateCart();
+            
+            // Visual feedback
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(mi => {
+                if (mi.textContent.includes(item.name)) {
+                    mi.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        mi.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            });
+            
+            console.log(`Added to cart: ${item.name}, Stock remaining: ${crmData.menu[menuIndex].stock}`);
+        }
+
+        function removeFromCart(itemId) {
+            const index = crmData.cart.findIndex(c => c.id === itemId);
+            if (index !== -1) {
+                const removedItem = crmData.cart[index];
+                
+                // KEMBALIKAN STOK saat item dihapus dari cart
+                const menuIndex = crmData.menu.findIndex(m => m.id === itemId);
+                if (menuIndex !== -1) {
+                    crmData.menu[menuIndex].stock += removedItem.qty;
+                    saveData(); // Simpan perubahan
+                    renderMenu(); // Update tampilan menu
+                    console.log(`Removed from cart: ${removedItem.name}, Stock restored: ${crmData.menu[menuIndex].stock}`);
+                }
+                
+                crmData.cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+
+            if (crmData.cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #757575; padding: 20px;">Keranjang masih kosong</p>';
+                totalEl.textContent = 'Total: Rp 0';
+                return;
+            }
+
+            container.innerHTML = '';
+            let total = 0;
+
+            crmData.cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+
+                const cartItemDiv = document.createElement('div');
+                cartItemDiv.className = 'cart-item';
+                cartItemDiv.innerHTML = `
+                    <div class="cart-item-info">
+                        <strong>${item.icon} ${item.name}</strong><br>
+                        <span style="color: #757575; font-size: 0.9rem;">${item.qty} x Rp ${item.price.toLocaleString('id-ID')}</span>
+                    </div>
+                    <div class="cart-item-price">Rp ${subtotal.toLocaleString('id-ID')}</div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})" title="Hapus item">✕</button>
+                `;
+                container.appendChild(cartItemDiv);
+            });
+
+            totalEl.textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function showPaymentOptions() {
+            if (!crmData.currentCustomer) {
+                alert('❌ Mohon daftar terlebih dahulu!');
+                goToPage('register-customer');
+                return;
+            }
+
+            if (crmData.cart.length === 0) {
+                alert('❌ Keranjang masih kosong!');
+                return;
+            }
+
+            // Tampilkan ringkasan pesanan
+            const total = crmData.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            let orderHTML = '';
+            crmData.cart.forEach(item => {
+                orderHTML += `<div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>${item.qty}x ${item.name}</span>
+                    <span style="font-weight: 700;">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</span>
+                </div>`;
+            });
+            orderHTML += `<hr style="margin: 15px 0;"><div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800;">
+                <span>Total:</span>
+                <span style="color: #6B4423;">Rp ${total.toLocaleString('id-ID')}</span>
+            </div>`;
+            document.getElementById('paymentOrderDetail').innerHTML = orderHTML;
+
+            goToPage('payment-options');
+        }
+
+        function selectPayment(method) {
+            crmData.currentPaymentMethod = method;
+            
+            if (method === 'table') {
+                // Langsung checkout untuk bayar di meja
+                checkout('Bayar di Meja');
+            } else if (method === 'cashier') {
+                // Tampilkan pilihan metode kasir
+                const total = crmData.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                document.getElementById('cashierTotal').textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+                goToPage('cashier-payment');
+            }
+        }
+
+        function selectCashierMethod(method) {
+            const total = crmData.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            if (method === 'qris') {
+                document.getElementById('qrisTotal').textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+                goToPage('qris-payment');
+            } else if (method === 'bank') {
+                document.getElementById('bankTotal').textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+                goToPage('bank-transfer');
+            }
+        }
+
+        function showBankDetail(bankName, accountNumber, accountName) {
+            const total = crmData.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            crmData.currentBankDetail = {
+                bank: bankName,
+                account: accountNumber,
+                name: accountName
+            };
+
+            document.getElementById('bankDetailName').textContent = `🏦 ${bankName}`;
+            document.getElementById('bankDetailTotal').textContent = `Total: Rp ${total.toLocaleString('id-ID')}`;
+            document.getElementById('bankName').textContent = bankName;
+            document.getElementById('bankAccount').textContent = accountNumber;
+            document.getElementById('bankAccountName').textContent = accountName;
+
+            goToPage('bank-detail');
+        }
+
+        function copyBankAccount() {
+            const accountNumber = document.getElementById('bankAccount').textContent;
+            navigator.clipboard.writeText(accountNumber).then(() => {
+                alert('✅ Nomor rekening berhasil disalin!\n\n' + accountNumber);
+            }).catch(() => {
+                alert('📋 Nomor Rekening:\n\n' + accountNumber + '\n\nSalin secara manual');
+            });
+        }
+
+        function confirmPayment(paymentType) {
+            checkout(paymentType);
+        }
+
+        function checkout(paymentMethod = 'Bayar di Meja') {
+            if (!crmData.currentCustomer) {
+                alert('❌ Mohon daftar terlebih dahulu!');
+                goToPage('register-customer');
+                return;
+            }
+
+            if (crmData.cart.length === 0) {
+                alert('❌ Keranjang masih kosong!');
+                return;
+            }
+
+            const total = crmData.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const earnedPoints = Math.floor(total / 1000);
+
+            // Generate nomor kursi (1-50)
+            const tableNumber = generateTableNumber();
+            crmData.currentTableNumber = tableNumber;
+
+            const transaction = {
+                id: Date.now(),
+                customerId: crmData.currentCustomer.id,
+                items: [...crmData.cart],
+                total,
+                points: earnedPoints,
+                tableNumber: tableNumber,
+                paymentMethod: paymentMethod,
+                timestamp: new Date().toISOString()
+            };
+
+            // Update customer data
+            const customerIndex = crmData.customers.findIndex(c => c.id === crmData.currentCustomer.id);
+            if (customerIndex !== -1) {
+                // Pastikan array transactions ada
+                if (!crmData.customers[customerIndex].transactions) {
+                    crmData.customers[customerIndex].transactions = [];
+                }
+                
+                // Tambah poin dan transaksi
+                crmData.customers[customerIndex].points += earnedPoints;
+                crmData.customers[customerIndex].transactions.push(transaction);
+                
+                // Update current customer
+                crmData.currentCustomer = crmData.customers[customerIndex];
+                
+                console.log('Customer updated:', crmData.customers[customerIndex].name, 
+                           'Total Transaksi:', crmData.customers[customerIndex].transactions.length);
+            }
+
+            // Tambah ke global transactions
+            crmData.transactions.push(transaction);
+            
+            // STOK SUDAH DIKURANGI SAAT ADD TO CART, tidak perlu kurangi lagi di sini
+            
+            // Update UI
+            document.getElementById('earnedPoints').textContent = `+${earnedPoints}`;
+            document.getElementById('totalPoints').textContent = crmData.currentCustomer.points;
+            document.getElementById('tableNumber').textContent = tableNumber;
+            document.getElementById('paymentMethodText').textContent = paymentMethod;
+
+            let orderHTML = '';
+            crmData.cart.forEach(item => {
+                orderHTML += `<div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span>${item.qty}x ${item.name}</span>
+                    <span style="font-weight: 700;">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</span>
+                </div>`;
+            });
+            orderHTML += `<hr style="margin: 15px 0;"><div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800;">
+                <span>Total:</span>
+                <span style="color: #6B4423;">Rp ${total.toLocaleString('id-ID')}</span>
+            </div>`;
+            document.getElementById('orderDetail').innerHTML = orderHTML;
+
+            // Kosongkan cart
+            crmData.cart = [];
+            
+            // SAVE DATA - PENTING!
+            saveData();
+            
+            // Render ulang menu untuk update stok
+            renderMenu();
+            
+            console.log('Data saved. Total customers:', crmData.customers.length);
+            console.log('Menu stock updated:', crmData.menu.map(m => `${m.name}: ${m.stock}`));
+
+            goToPage('transaction-success');
+        }
+
+        function generateTableNumber() {
+            // Total kursi tersedia: 1-50
+            const totalTables = 50;
+            const availableTables = [];
+            
+            // Cari nomor kursi yang belum digunakan
+            for (let i = 1; i <= totalTables; i++) {
+                if (!crmData.usedTableNumbers.includes(i)) {
+                    availableTables.push(i);
+                }
+            }
+            
+            // Jika semua kursi penuh, reset
+            if (availableTables.length === 0) {
+                crmData.usedTableNumbers = [];
+                availableTables.push(...Array.from({length: totalTables}, (_, i) => i + 1));
+            }
+            
+            // Pilih nomor kursi secara random
+            const randomIndex = Math.floor(Math.random() * availableTables.length);
+            const selectedTable = availableTables[randomIndex];
+            
+            // Tandai sebagai terpakai
+            if (!crmData.usedTableNumbers) {
+                crmData.usedTableNumbers = [];
+            }
+            crmData.usedTableNumbers.push(selectedTable);
+            
+            return selectedTable;
+        }
+
+        function showCustomerProfile() {
+            if (!crmData.currentCustomer) {
+                alert('❌ Belum login!');
+                goToPage('landing');
+                return;
+            }
+
+            const customer = crmData.customers.find(c => c.id === crmData.currentCustomer.id);
+            if (!customer) {
+                alert('❌ Data tidak ditemukan!');
+                goToPage('landing');
+                return;
+            }
+
+            document.getElementById('profileName').textContent = customer.name || '-';
+            
+            const hasTransactions = customer.transactions && customer.transactions.length > 0;
+
+            if (!hasTransactions) {
+                document.getElementById('profileInfoBox').style.display = 'none';
+                document.getElementById('profileStatsGrid').style.display = 'none';
+                document.getElementById('historySection').innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; background: #f5f5f5; border-radius: 15px; margin: 30px 0;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🛒</div>
+                        <h3 style="color: #424242; margin-bottom: 10px;">Belum Ada Transaksi</h3>
+                        <p style="color: #757575; margin-bottom: 30px;">Yuk mulai order kopi favorit Anda dan dapatkan poin!</p>
+                        <button class="btn btn-primary" onclick="goToPage('menu-order')" style="display: inline-block; width: auto; padding: 15px 40px;">
+                            ☕ Mulai Order
+                        </button>
+                    </div>
+                `;
+                document.getElementById('promoSection').style.display = 'none';
+            } else {
+                document.getElementById('profileInfoBox').style.display = 'block';
+                document.getElementById('profileStatsGrid').style.display = 'grid';
+                document.getElementById('promoSection').style.display = 'block';
+
+                document.getElementById('profilePhone').textContent = `📱 Nomor HP: ${customer.phone}`;
+                document.getElementById('profileEmail').textContent = customer.email ? `📧 Email: ${customer.email}` : '📧 Email: Tidak diisi';
+                
+                document.getElementById('profilePoints').textContent = customer.points;
+                document.getElementById('profileOrders').textContent = customer.transactions.length;
+
+                // Riwayat Transaksi
+                const historyHTML = `
+                    <h3 style="margin: 30px 0 20px; color: #424242;">📜 Riwayat Transaksi</h3>
+                    <div id="orderHistoryList"></div>
+                `;
+                document.getElementById('historySection').innerHTML = historyHTML;
+
+                const historyContainer = document.getElementById('orderHistoryList');
+                historyContainer.innerHTML = '';
+                
+                customer.transactions.slice(-10).reverse().forEach(trans => {
+                    const date = new Date(trans.timestamp).toLocaleDateString('id-ID', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    historyContainer.innerHTML += `
+                        <div style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                                <div>
+                                    <strong>📅 ${date}</strong>
+                                    ${trans.tableNumber ? `<div style="color: #2196F3; font-weight: 700; margin-top: 5px;">🪑 Kursi #${trans.tableNumber}</div>` : ''}
+                                    ${trans.paymentMethod ? `<div style="color: #4CAF50; font-weight: 600; margin-top: 5px; font-size: 0.9rem;">💳 ${trans.paymentMethod}</div>` : ''}
+                                </div>
+                                <span style="font-weight: 700; color: #6B4423; font-size: 1.1rem;">Rp ${trans.total.toLocaleString('id-ID')}</span>
+                            </div>
+                            <div style="color: #757575; font-size: 0.95rem; margin-bottom: 8px;">
+                                ${trans.items.map(i => `${i.icon} ${i.qty}x ${i.name}`).join(', ')}
+                            </div>
+                            <div style="color: #FF9800; font-size: 0.9rem; font-weight: 600;">+${trans.points} poin</div>
+                        </div>
+                    `;
+                });
+
+                // Riwayat Penukaran Reward
+                if (customer.redeemHistory && customer.redeemHistory.length > 0) {
+                    const redeemHTML = `
+                        <h3 style="margin: 30px 0 20px; color: #424242;">🎁 Riwayat Penukaran Poin</h3>
+                        <div id="redeemHistoryList"></div>
+                    `;
+                    historyContainer.insertAdjacentHTML('afterend', redeemHTML);
+
+                    const redeemContainer = document.getElementById('redeemHistoryList');
+                    redeemContainer.innerHTML = '';
+                    
+                    customer.redeemHistory.slice(-10).reverse().forEach(redeem => {
+                        const date = new Date(redeem.redeemedAt).toLocaleDateString('id-ID', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        
+                        redeemContainer.innerHTML += `
+                            <div style="background: linear-gradient(135deg, #E8F5E9, #C8E6C9); padding: 20px; border-radius: 12px; margin-bottom: 15px; border-left: 4px solid #4CAF50;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                                    <strong style="color: #2E7D32;">🎁 ${redeem.rewardName}</strong>
+                                    <span style="font-weight: 700; color: #4CAF50; font-size: 1.1rem;">-${redeem.points} poin</span>
+                                </div>
+                                <div style="color: #558B2F; font-size: 0.9rem;">
+                                    📅 ${date}
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+        }
+
+        function setRating(rating) {
+            crmData.currentRating = rating;
+            
+            document.querySelectorAll('.star-rating').forEach((star, index) => {
+                if (index < rating) {
+                    star.style.opacity = '1';
+                    star.style.filter = 'none';
+                } else {
+                    star.style.opacity = '0.3';
+                    star.style.filter = 'grayscale(100%)';
+                }
+            });
+
+            const ratingTexts = ['', 'Sangat Buruk', 'Buruk', 'Cukup', 'Baik', 'Sangat Baik!'];
+            document.getElementById('ratingText').textContent = ratingTexts[rating];
+        }
+
+        function skipFeedback() {
+            showCustomerProfile();
+            goToPage('customer-profile');
+        }
+
+        function submitFeedback() {
+            if (crmData.currentRating === 0) {
+                alert('❌ Mohon pilih rating terlebih dahulu!');
+                return;
+            }
+
+            if (!crmData.currentCustomer) {
+                alert('❌ Session expired!');
+                goToPage('landing');
+                return;
+            }
+
+            const comment = document.getElementById('feedbackComment').value.trim();
+            
+            const feedback = {
+                id: Date.now(),
+                customerId: crmData.currentCustomer.id,
+                customerName: crmData.currentCustomer.name,
+                rating: crmData.currentRating,
+                comment: comment || 'Tidak ada komentar',
+                timestamp: new Date().toISOString()
+            };
+
+            crmData.feedbacks.push(feedback);
+            saveData();
+
+            alert(`⭐ Terima kasih atas feedback Anda!\n\nRating: ${crmData.currentRating} bintang`);
+
+            crmData.currentRating = 0;
+            document.getElementById('feedbackComment').value = '';
+            document.querySelectorAll('.star-rating').forEach(star => {
+                star.style.opacity = '1';
+                star.style.filter = 'none';
+            });
+
+            showCustomerProfile();
+            goToPage('customer-profile');
+        }
+
+        function checkRedeemAccess() {
+            if (!crmData.currentCustomer) {
+                alert('❌ Mohon daftar/login terlebih dahulu!\n\nAnda perlu menjadi member untuk menukar poin.');
+                goToPage('register-customer');
+                return;
+            }
+
+            showRedeemPage();
+        }
+
+        function showRedeemPage() {
+            const customer = crmData.customers.find(c => c.id === crmData.currentCustomer.id);
+            
+            if (!customer) {
+                alert('❌ Session expired!');
+                goToPage('landing');
+                return;
+            }
+
+            document.getElementById('redeemCustomerName').textContent = customer.name;
+            document.getElementById('redeemPoints').textContent = customer.points;
+            
+            const redeemedCount = customer.redeemHistory ? customer.redeemHistory.length : 0;
+            document.getElementById('redeemRedeemed').textContent = redeemedCount;
+
+            renderRewards(customer);
+            goToPage('redeem-rewards');
+        }
+
+        function renderRewards(customer) {
+            const container = document.getElementById('rewardsList');
+            container.innerHTML = '';
+
+            crmData.rewards.forEach(reward => {
+                const canRedeem = customer.points >= reward.points;
+                const div = document.createElement('div');
+                div.className = `reward-item ${!canRedeem ? 'disabled' : ''}`;
+                
+                if (canRedeem) {
+                    div.onclick = () => redeemReward(reward);
+                }
+
+                div.innerHTML = `
+                    <img src="${reward.image}" alt="${reward.name}" class="reward-item-image">
+                    <div class="reward-item-content">
+                        <div class="name">${reward.icon} ${reward.name}</div>
+                        <div class="points-required">${reward.points} poin</div>
+                        <div class="status ${canRedeem ? 'available' : 'insufficient'}">
+                            ${canRedeem ? '✅ Bisa Ditukar' : '🔒 Poin Kurang'}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function redeemReward(reward) {
+            const customer = crmData.customers.find(c => c.id === crmData.currentCustomer.id);
+            
+            if (!customer) {
+                alert('❌ Session expired!');
+                goToPage('landing');
+                return;
+            }
+
+            if (customer.points < reward.points) {
+                alert(`❌ Poin Tidak Cukup!\n\nAnda memerlukan ${reward.points} poin.\nPoin Anda: ${customer.points}\n\nKurang ${reward.points - customer.points} poin lagi!`);
+                return;
+            }
+
+            if (!confirm(`🎁 Konfirmasi Penukaran\n\nMenukar: ${reward.name}\nPoin: ${reward.points}\n\nLanjutkan?`)) {
+                return;
+            }
+
+            const customerIndex = crmData.customers.findIndex(c => c.id === crmData.currentCustomer.id);
+            if (customerIndex !== -1) {
+                crmData.customers[customerIndex].points -= reward.points;
+                
+                if (!crmData.customers[customerIndex].redeemHistory) {
+                    crmData.customers[customerIndex].redeemHistory = [];
+                }
+                
+                crmData.customers[customerIndex].redeemHistory.push({
+                    rewardId: reward.id,
+                    rewardName: reward.name,
+                    points: reward.points,
+                    redeemedAt: new Date().toISOString()
+                });
+
+                crmData.currentCustomer = crmData.customers[customerIndex];
+                saveData();
+
+                alert(`✅ Penukaran Berhasil!\n\n🎁 ${reward.name}\n\nPoin terpakai: ${reward.points}\nSisa poin: ${crmData.currentCustomer.points}\n\nTunjukkan ke kasir!`);
+
+                showRedeemPage();
+            }
+        }
+
+        function adminLogin() {
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            if (username === 'admin' && password === 'admin123') {
+                updateAdminDashboard();
+                updatePromoList();
+                showFeedback();
+                showStockManagement();
+                goToPage('admin-dashboard');
+            } else {
+                alert('❌ Username atau password salah!\n\nDemo: admin / admin123');
+            }
+        }
+
+        function adminLogout() {
+            goToPage('landing');
+        }
+
+        function updateAdminDashboard() {
+            const totalCustomers = crmData.customers.length;
+            const loyalCustomers = crmData.customers.filter(c => {
+                const txCount = c.transactions ? c.transactions.length : 0;
+                return txCount >= 3;
+            }).length;
+            const totalTransactions = crmData.transactions.length;
+            
+            // Hitung total penukaran dari semua customer
+            let totalRedeems = 0;
+            crmData.customers.forEach(c => {
+                if (c.redeemHistory) {
+                    totalRedeems += c.redeemHistory.length;
+                }
+            });
+
+            document.getElementById('dashTotalCustomers').textContent = totalCustomers;
+            document.getElementById('dashLoyalCustomers').textContent = loyalCustomers;
+            document.getElementById('dashTotalTransactions').textContent = totalTransactions;
+            document.getElementById('dashTotalRedeems').textContent = totalRedeems;
+
+            showCustomerManagement();
+        }
+
+        function showCustomerManagement() {
+            const totalCustomers = crmData.customers.length;
+            const loyalCustomers = crmData.customers.filter(c => {
+                const txCount = c.transactions ? c.transactions.length : 0;
+                return txCount >= 3;
+            }).length;
+            const newCustomers = crmData.customers.filter(c => {
+                const txCount = c.transactions ? c.transactions.length : 0;
+                return txCount === 0;
+            }).length;
+
+            // Hitung total penukaran
+            let totalRedeems = 0;
+            crmData.customers.forEach(c => {
+                if (c.redeemHistory) {
+                    totalRedeems += c.redeemHistory.length;
+                }
+            });
+
+            document.getElementById('totalCustomersCount').textContent = totalCustomers;
+            document.getElementById('totalCustomersManage').textContent = totalCustomers;
+            document.getElementById('loyalCustomersManage').textContent = loyalCustomers;
+            document.getElementById('newCustomersManage').textContent = newCustomers;
+
+            renderCustomerList();
+        }
+
+        function renderCustomerList() {
+            const container = document.getElementById('customerListAdmin');
+            
+            if (crmData.customers.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #757575; padding: 40px;">Belum ada pelanggan terdaftar</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            crmData.customers.forEach(customer => {
+                const txCount = customer.transactions ? customer.transactions.length : 0;
+                const isLoyal = txCount >= 3;
+                const totalSpent = customer.transactions ? customer.transactions.reduce((sum, t) => sum + t.total, 0) : 0;
+                const redeemCount = customer.redeemHistory ? customer.redeemHistory.length : 0;
+                const totalRedeemPoints = customer.redeemHistory ? customer.redeemHistory.reduce((sum, r) => sum + r.points, 0) : 0;
+                
+                const card = document.createElement('div');
+                card.style.cssText = 'background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s;';
+                card.onmouseover = () => card.style.background = '#fff3e0';
+                card.onmouseout = () => card.style.background = '#f5f5f5';
+                card.onclick = () => showCustomerDetail(customer);
+                
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="flex: 1;">
+                            <h3 style="color: #424242; margin-bottom: 5px;">${customer.name} ${isLoyal ? '⭐ LOYAL' : ''}</h3>
+                            <p style="color: #757575; font-size: 0.9rem; margin: 3px 0;">📞 ${customer.phone}</p>
+                            <p style="color: #757575; font-size: 0.9rem; margin: 3px 0;">
+                                📊 ${txCount} transaksi | 💰 Rp ${totalSpent.toLocaleString('id-ID')}
+                            </p>
+                            ${redeemCount > 0 ? `
+                                <p style="color: #4CAF50; font-size: 0.85rem; margin: 3px 0; font-weight: 600;">
+                                    🎁 ${redeemCount} penukaran | -${totalRedeemPoints} poin terpakai
+                                </p>
+                            ` : ''}
+                            <p style="color: ${isLoyal ? '#4CAF50' : '#FF9800'}; font-size: 0.85rem; margin: 3px 0; font-weight: 600;">
+                                ${isLoyal ? '✅ Pelanggan Loyal' : `⏳ Perlu ${3 - txCount} transaksi lagi untuk loyal`}
+                            </p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="background: linear-gradient(135deg, #FFC107, #FF9800); color: white; padding: 10px 20px; border-radius: 20px; font-weight: 700; margin-bottom: 8px;">
+                                ${customer.points} poin
+                            </div>
+                            <div style="font-size: 0.8rem; color: #757575;">
+                                👆 Klik untuk detail
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showCustomerDetail(customer) {
+            const txCount = customer.transactions ? customer.transactions.length : 0;
+            const totalSpent = customer.transactions ? customer.transactions.reduce((sum, t) => sum + t.total, 0) : 0;
+            const redeemCount = customer.redeemHistory ? customer.redeemHistory.length : 0;
+            
+            let detail = `👤 DETAIL PELANGGAN\n\n`;
+            detail += `Nama: ${customer.name}\n`;
+            detail += `Telepon: ${customer.phone}\n`;
+            detail += `Email: ${customer.email || 'Tidak ada'}\n`;
+            detail += `Poin Saat Ini: ${customer.points}\n`;
+            detail += `Status: ${txCount >= 3 ? 'LOYAL ⭐' : 'Regular'}\n\n`;
+            
+            detail += `📊 STATISTIK\n`;
+            detail += `Total Transaksi: ${txCount}\n`;
+            detail += `Total Belanja: Rp ${totalSpent.toLocaleString('id-ID')}\n`;
+            detail += `Total Penukaran: ${redeemCount}\n\n`;
+            
+            if (customer.transactions && customer.transactions.length > 0) {
+                detail += `📜 RIWAYAT TRANSAKSI (5 Terbaru)\n`;
+                customer.transactions.slice(-5).reverse().forEach((trans, i) => {
+                    const date = new Date(trans.timestamp).toLocaleDateString('id-ID');
+                    const tableInfo = trans.tableNumber ? ` | Kursi #${trans.tableNumber}` : '';
+                    const paymentInfo = trans.paymentMethod ? ` | ${trans.paymentMethod}` : '';
+                    detail += `${i + 1}. ${date} - Rp ${trans.total.toLocaleString('id-ID')} (+${trans.points} poin)${tableInfo}${paymentInfo}\n`;
+                });
+                detail += `\n`;
+            }
+            
+            if (customer.redeemHistory && customer.redeemHistory.length > 0) {
+                detail += `🎁 RIWAYAT PENUKARAN POIN (5 Terbaru)\n`;
+                customer.redeemHistory.slice(-5).reverse().forEach((redeem, i) => {
+                    const date = new Date(redeem.redeemedAt).toLocaleDateString('id-ID');
+                    detail += `${i + 1}. ${date} - ${redeem.rewardName} (-${redeem.points} poin)\n`;
+                });
+            }
+            
+            alert(detail);
+        }
+
+        function resetAllData() {
+            if (!confirm('⚠️ PERINGATAN!\n\nAnda akan menghapus SEMUA DATA!\n\nLanjutkan?')) {
+                return;
+            }
+
+            crmData = {
+                currentCustomer: null,
+                customers: [],
+                transactions: [],
+                feedbacks: [],
+                cart: [],
+                currentRating: 0,
+                menu: crmData.menu,
+                rewards: crmData.rewards,
+                redeemHistory: []
+            };
+
+            saveData();
+            updateAdminDashboard();
+
+            alert('✅ RESET BERHASIL!\n\nSemua data telah dihapus.');
+        }
+
+        function createPromo() {
+            const title = document.getElementById('promoTitle').value.trim();
+            const desc = document.getElementById('promoDesc').value.trim();
+            const target = document.getElementById('promoTarget').value;
+
+            if (!title || !desc) {
+                alert('❌ Mohon isi semua data promo!');
+                return;
+            }
+
+            let targetCustomers = [];
+            if (target === 'all') {
+                targetCustomers = crmData.customers;
+            } else if (target === 'loyal') {
+                targetCustomers = crmData.customers.filter(c => c.transactions.length >= 3);
+            } else if (target === 'new') {
+                targetCustomers = crmData.customers.filter(c => c.transactions.length === 0);
+            }
+
+            const promo = {
+                id: Date.now(),
+                title,
+                desc,
+                target,
+                targetCount: targetCustomers.length,
+                createdAt: new Date().toISOString()
+            };
+
+            if (!crmData.promos) crmData.promos = [];
+            crmData.promos.push(promo);
+            saveData();
+
+            alert(`✅ Promo Berhasil Dibuat!\n\n📢 ${title}\nTarget: ${targetCustomers.length} pelanggan`);
+
+            document.getElementById('promoTitle').value = '';
+            document.getElementById('promoDesc').value = '';
+
+            updatePromoList();
+        }
+
+        function updatePromoList() {
+            const container = document.getElementById('promoList');
+            container.innerHTML = '';
+
+            if (!crmData.promos || crmData.promos.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #757575; padding: 20px;">Belum ada promo dibuat</p>';
+                return;
+            }
+
+            crmData.promos.slice(-10).reverse().forEach(promo => {
+                const date = new Date(promo.createdAt).toLocaleDateString('id-ID');
+                const targetLabels = {
+                    all: 'Semua Pelanggan',
+                    loyal: 'Pelanggan Loyal',
+                    new: 'Pelanggan Baru'
+                };
+                
+                const promoCard = document.createElement('div');
+                promoCard.style.cssText = 'background: linear-gradient(135deg, #FF9800, #F57C00); color: white; padding: 20px; border-radius: 15px; margin-bottom: 15px;';
+                promoCard.innerHTML = `
+                    <h3 style="margin-bottom: 10px;">${promo.title}</h3>
+                    <p>${promo.desc}</p>
+                    <div style="margin-top: 10px; font-size: 0.9rem; opacity: 0.9;">
+                        📅 ${date} | 🎯 ${targetLabels[promo.target]} (${promo.targetCount} orang)
+                    </div>
+                `;
+                container.appendChild(promoCard);
+            });
+        }
+
+        function resetPromoOnly() {
+            if (!confirm('⚠️ Hapus Semua Promo?\n\nSemua campaign akan dihapus.\n\nLanjutkan?')) {
+                return;
+            }
+
+            crmData.promos = [];
+            saveData();
+            updatePromoList();
+
+            alert('✅ Semua promo berhasil dihapus!');
+        }
+
+        function showFeedback() {
+            const totalFeedbacks = crmData.feedbacks.length;
+            document.getElementById('totalFeedback').textContent = totalFeedbacks;
+
+            if (totalFeedbacks > 0) {
+                const avgRating = (crmData.feedbacks.reduce((sum, f) => sum + f.rating, 0) / totalFeedbacks).toFixed(1);
+                document.getElementById('avgRating').textContent = avgRating;
+                
+                const fiveStarCount = crmData.feedbacks.filter(f => f.rating === 5).length;
+                document.getElementById('fiveStarCount').textContent = fiveStarCount;
+            } else {
+                document.getElementById('avgRating').textContent = '0.0';
+                document.getElementById('fiveStarCount').textContent = '0';
+            }
+
+            const container = document.getElementById('feedbackList');
+            if (totalFeedbacks === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #757575; padding: 40px;">Belum ada feedback dari pelanggan</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            crmData.feedbacks.slice(-10).reverse().forEach((feedback) => {
+                const date = new Date(feedback.timestamp).toLocaleDateString('id-ID');
+                const stars = '⭐'.repeat(feedback.rating);
+                const hasReply = feedback.adminReply && feedback.adminReply.length > 0;
+                
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.style.cssText = 'background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px;';
+                feedbackDiv.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <div>
+                            <strong style="font-size: 1.1rem;">${feedback.customerName}</strong>
+                            <span style="font-size: 1.2rem; margin-left: 10px;">${stars}</span>
+                        </div>
+                        <button onclick="toggleReplyForm(${feedback.id})" style="background: linear-gradient(135deg, #2196F3, #1976D2); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
+                            💬 Balas
+                        </button>
+                    </div>
+                    <p style="color: #757575; margin: 10px 0 8px 0; font-size: 1rem;">${feedback.comment}</p>
+                    <p style="color: #9e9e9e; font-size: 0.85rem;">📅 ${date}</p>
+                    
+                    ${hasReply ? `
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; margin-top: 10px; border-left: 4px solid #2196F3;">
+                            <div style="font-weight: 700; color: #1565C0; margin-bottom: 8px; font-size: 0.9rem;">👨‍💼 Balasan Admin:</div>
+                            <div style="color: #424242; font-size: 0.95rem; line-height: 1.5;">${feedback.adminReply}</div>
+                        </div>
+                    ` : ''}
+                    
+                    <div id="replyForm-${feedback.id}" style="margin-top: 15px; padding-top: 15px; border-top: 2px dashed #e0e0e0; display: none;">
+                        <textarea id="replyText-${feedback.id}" rows="3" placeholder="Tulis balasan untuk pelanggan..." style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: 'Poppins', sans-serif; font-size: 0.95rem; resize: vertical;"></textarea>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button onclick="sendReply(${feedback.id})" style="flex: 1; padding: 10px; background: #2196F3; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                ✅ Kirim Balasan
+                            </button>
+                            <button onclick="toggleReplyForm(${feedback.id})" style="flex: 1; padding: 10px; background: #9e9e9e; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                                ❌ Batal
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(feedbackDiv);
+            });
+        }
+
+        function toggleReplyForm(feedbackId) {
+            const replyForm = document.getElementById(`replyForm-${feedbackId}`);
+            if (replyForm) {
+                replyForm.style.display = replyForm.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+
+        function sendReply(feedbackId) {
+            const replyText = document.getElementById(`replyText-${feedbackId}`).value.trim();
+            
+            if (!replyText) {
+                alert('❌ Mohon tulis balasan terlebih dahulu!');
+                return;
+            }
+
+            const feedbackIndex = crmData.feedbacks.findIndex(f => f.id === feedbackId);
+            if (feedbackIndex !== -1) {
+                crmData.feedbacks[feedbackIndex].adminReply = replyText;
+                crmData.feedbacks[feedbackIndex].repliedAt = new Date().toISOString();
+                saveData();
+                
+                alert(`✅ Balasan Berhasil Dikirim!\n\n"${replyText}"`);
+                
+                showFeedback();
+            }
+        }
+
+        function resetFeedbackOnly() {
+            if (!confirm('⚠️ Hapus Semua Feedback?\n\nSemua rating dan komentar akan dihapus.\n\nLanjutkan?')) {
+                return;
+            }
+
+            crmData.feedbacks = [];
+            crmData.currentRating = 0;
+            saveData();
+            showFeedback();
+
+            alert('✅ Semua feedback berhasil dihapus!');
+        }
+
+        function debugCustomerData() {
+            let debugInfo = '🐛 DEBUG INFO\n\n';
+            debugInfo += `Total Customers: ${crmData.customers.length}\n`;
+            debugInfo += `Total Transactions: ${crmData.transactions.length}\n\n`;
+            
+            crmData.customers.forEach((customer, index) => {
+                const txCount = customer.transactions ? customer.transactions.length : 0;
+                debugInfo += `${index + 1}. ${customer.name}\n`;
+                debugInfo += `   ID: ${customer.id}\n`;
+                debugInfo += `   Transaksi: ${txCount}\n`;
+                debugInfo += `   Poin: ${customer.points}\n`;
+                debugInfo += `   Loyal: ${txCount >= 3 ? 'YES ⭐' : 'NO'}\n\n`;
+            });
+            
+            alert(debugInfo);
+            console.log('Full CRM Data:', crmData);
+        }
+
+        function resetTableNumbers() {
+            if (!confirm('🪑 Reset Nomor Kursi\n\nSemua nomor kursi akan direset dan bisa digunakan kembali.\n\nLanjutkan?')) {
+                return;
+            }
+
+            crmData.usedTableNumbers = [];
+            saveData();
+
+            alert('✅ Nomor kursi berhasil direset!\n\nSemua kursi (1-50) sekarang tersedia kembali.');
+        }
+
+        function showStockManagement() {
+            const container = document.getElementById('stockList');
+            if (!container) return; // Safety check
+            
+            container.innerHTML = '';
+
+            // Pastikan menggunakan data terbaru dari crmData
+            crmData.menu.forEach(item => {
+                const stock = item.stock !== undefined ? item.stock : 0;
+                const isOutOfStock = stock === 0;
+                const isLowStock = stock > 0 && stock <= 10;
+                
+                let stockColor = '#4CAF50';
+                let stockStatus = '✅ Stok Aman';
+                
+                if (isOutOfStock) {
+                    stockColor = '#f44336';
+                    stockStatus = '❌ Habis';
+                } else if (isLowStock) {
+                    stockColor = '#FF9800';
+                    stockStatus = '⚠️ Stok Rendah';
+                }
+                
+                const stockCard = document.createElement('div');
+                stockCard.style.cssText = 'background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 15px;';
+                stockCard.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <div style="flex: 1;">
+                            <h3 style="color: #424242; margin-bottom: 5px;">${item.icon} ${item.name}</h3>
+                            <p style="color: #757575; font-size: 0.9rem;">Rp ${item.price.toLocaleString('id-ID')}</p>
+                            <p style="color: ${stockColor}; font-size: 0.9rem; font-weight: 600; margin-top: 5px;">${stockStatus}</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2.5rem; font-weight: 900; color: ${stockColor}; margin-bottom: 5px;">
+                                ${stock}
+                            </div>
+                            <div style="font-size: 0.8rem; color: #757575;">Tersedia</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="adjustStock(${item.id}, -10)" style="flex: 1; padding: 10px; background: #f44336; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                            -10
+                        </button>
+                        <button onclick="adjustStock(${item.id}, -1)" style="flex: 1; padding: 10px; background: #FF9800; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                            -1
+                        </button>
+                        <button onclick="adjustStock(${item.id}, 1)" style="flex: 1; padding: 10px; background: #4CAF50; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                            +1
+                        </button>
+                        <button onclick="adjustStock(${item.id}, 10)" style="flex: 1; padding: 10px; background: #2196F3; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                            +10
+                        </button>
+                    </div>
+                `;
+                container.appendChild(stockCard);
+            });
+            
+            console.log('Stock management updated. Current stocks:', 
+                crmData.menu.map(m => `${m.name}: ${m.stock}`));
+        }
+
+        function adjustStock(itemId, amount) {
+            const menuIndex = crmData.menu.findIndex(m => m.id === itemId);
+            if (menuIndex !== -1) {
+                crmData.menu[menuIndex].stock += amount;
+                
+                // Pastikan tidak negatif
+                if (crmData.menu[menuIndex].stock < 0) {
+                    crmData.menu[menuIndex].stock = 0;
+                }
+                
+                saveData();
+                showStockManagement();
+                renderMenu(); // Update menu display
+            }
+        }
+
+        function restockAll() {
+            if (!confirm('♻️ Isi Ulang Semua Stok?\n\nSemua menu akan dikembalikan ke stok awal.\n\nLanjutkan?')) {
+                return;
+            }
+
+            // Set stok awal
+            const defaultStocks = [50, 40, 50, 40, 50, 40];
+            crmData.menu.forEach((item, index) => {
+                item.stock = defaultStocks[index];
+            });
+
+            saveData();
+            showStockManagement();
+            renderMenu();
+
+            alert('✅ Stok berhasil diisi ulang!\n\nSemua menu kembali ke stok awal.');
+        }
+
+        // Observer untuk auto-update stock management saat page active
+        document.addEventListener('DOMContentLoaded', function() {
+            const stockPage = document.getElementById('stock-management');
+            if (stockPage) {
+                const observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                        if (mutation.target.classList.contains('active')) {
+                            // Reload data dari localStorage sebelum render
+                            loadData();
+                            showStockManagement();
+                        }
+                    });
+                });
+                observer.observe(stockPage, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+    </script>
+</body>
+</html>
